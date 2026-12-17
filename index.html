@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIGHAPOS | Official Server</title>
+
+<style>
+:root {
+  --blue:#07152f;
+  --blue2:#1262bd;
+  --gold:#f5c75e;
+  --gold2:#ffe6a0;
+  --white:#fff;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  overflow-x:hidden;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 35%,#164c91,transparent 55%),
+    linear-gradient(145deg,#020817,#071b3d,#030918);
+}
+
+/* BACKGROUND EFFECTS */
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.2;
+  background-image:radial-gradient(#f5c75e 1px,transparent 1px);
+  background-size:55px 55px;
+  animation:stars 15s linear infinite;
+}
+
+@keyframes stars {
+  to { background-position:55px 110px; }
+}
+
+.orb {
+  position:fixed;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.25;
+  pointer-events:none;
+  animation:float 10s infinite alternate;
+}
+
+.orb1 { background:#1680ff;top:15%;left:-150px; }
+.orb2 { background:#d9a83d;bottom:10%;right:-150px; }
+
+@keyframes float {
+  to { transform:translate(50px,50px) scale(1.2); }
+}
+
+/* NAVIGATION */
+
+header {
+  position:relative;
+  z-index:2;
+  padding:18px 8px;
+}
+
+nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+nav button {
+  padding:11px 17px;
+  color:white;
+  background:#081a37;
+  border:2px solid var(--gold);
+  border-radius:50px;
+  font-weight:900;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 0 12px #eabf5633;
+}
+
+nav button:hover {
+  background:#15529a;
+  transform:translateY(-4px);
+  box-shadow:0 0 20px var(--gold);
+}
+
+/* MAIN */
+
+main {
+  position:relative;
+  z-index:1;
+  padding:65px 12px;
+}
+
+.heading {
+  font-size:clamp(22px,5vw,40px);
+  font-weight:1000;
+  color:white;
+  text-shadow:0 0 20px var(--gold);
+  margin-bottom:25px;
+}
+
+.logo {
+  width:min(680px,95%);
+  max-height:340px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 25px #277fff);
+  animation:logoGlow 3s infinite alternate;
+  transition:.4s;
+}
+
+.logo:hover {
+  transform:scale(1.04);
+}
+
+@keyframes logoGlow {
+  from { filter:drop-shadow(0 0 12px #287cff); }
+  to { filter:drop-shadow(0 0 35px var(--gold)); }
+}
+
+.description {
+  font-size:clamp(19px,3vw,28px);
+  line-height:1.8;
+  margin:25px auto;
+  color:#e4edf9;
+  font-weight:bold;
+}
+
+/* DISCORD BUTTON */
+
+.join {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  padding:19px 35px;
+  min-width:min(450px,92%);
+  border-radius:20px;
+  background:linear-gradient(110deg,#e9b63d,#ffe9a9,#e8ae36);
+  color:#07152f;
+  border:2px solid white;
+  font-size:clamp(20px,4vw,29px);
+  font-weight:1000;
+  text-decoration:none;
+  box-shadow:0 0 25px #e8b64488;
+  transition:.3s;
+  animation:pulse 3s infinite;
+}
+
+.join:hover {
+  transform:translateY(-5px) scale(1.03);
+  box-shadow:0 0 45px var(--gold);
+}
+
+@keyframes pulse {
+  50% { box-shadow:0 0 40px #e8b644cc; }
+}
+
+/* TEAM */
+
+.team {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  max-width:850px;
+  margin:45px auto;
+}
+
+.member {
+  animation:appear .9s both;
+}
+
+.member:nth-child(2) { animation-delay:.2s; }
+.member:nth-child(3) { animation-delay:.4s; }
+
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:translateY(35px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.avatar {
+  width:clamp(105px,22vw,200px);
+  aspect-ratio:1;
+  margin:auto;
+  padding:7px;
+  border-radius:30px;
+  background:linear-gradient(140deg,#fff,var(--gold),#268aff);
+  box-shadow:0 0 25px #e7b94e88;
+  transition:.4s;
+}
+
+.avatar img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:23px;
+}
+
+.member:hover .avatar {
+  transform:translateY(-10px) scale(1.05) rotate(-2deg);
+  box-shadow:0 0 40px var(--gold);
+}
+
+.member h2 {
+  color:var(--gold2);
+  margin-top:15px;
+  font-size:clamp(19px,3vw,30px);
+  letter-spacing:2px;
+  text-shadow:0 0 15px var(--gold);
+}
+
+/* POPUP */
+
+.popup {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:#000c;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.popup.show { display:flex; }
+
+.popup-content {
+  width:min(450px,100%);
+  padding:30px;
+  background:#0a2044;
+  border:2px solid var(--gold);
+  border-radius:22px;
+  box-shadow:0 0 35px #1767c5;
+  animation:appear .3s;
+}
+
+.popup h2 {
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+.popup p {
+  line-height:1.8;
+  color:white;
+}
+
+.close {
+  float:right;
+  color:white;
+  background:none;
+  border:0;
+  font-size:27px;
+  cursor:pointer;
+}
+
+footer {
+  padding:20px;
+  color:#a8bedb;
+  font-size:13px;
+}
+
+@media(max-width:600px) {
+  nav { gap:7px; }
+  nav button { padding:9px 12px;font-size:12px; }
+  main { padding-top:40px; }
+  .team { gap:10px; }
+  .avatar { border-radius:22px;padding:5px; }
+  .avatar img { border-radius:17px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<header>
+<nav>
+  <button onclick="show('buy')">BUY</button>
+  <button onclick="changeLanguage()" id="lang">LANGUAGE</button>
+  <button onclick="show('faq')">FAQ</button>
+  <button onclick="show('rules')">RULES</button>
+  <button onclick="show('admin')">ADMIN</button>
+  <button onclick="show('owner')">OWNER</button>
+</nav>
+</header>
+
+<main>
+
+<h1 class="heading" id="heading">
+THE BEST SERVER DISCORD
+</h1>
+
+<img class="logo"
+src="https://i.postimg.cc/XJxxLhyq/9CAA29A5-C511-4B7A-9CEC-61A7A72CCB07.png"
+alt="HIGHAPOS">
+
+<p class="description" id="description">
+HIGHAPOS — The best Discord community for Free Fire.
+</p>
+
+<a class="join" href="https://discord.gg/ygbPKkTt"
+target="_blank" rel="noopener">
+<span>🎮</span>
+<span id="joinText">JOIN THE SERVER</span>
+</a>
+
+<section class="team">
+
+<div class="member">
+  <div class="avatar">
+    <img src="https://i.postimg.cc/tJjydsWT/IMG-0637.jpg"
+    alt="REDEX">
+  </div>
+  <h2>REDEX</h2>
+</div>
+
+<div class="member">
+  <div class="avatar">
+    <img src="https://i.postimg.cc/VsqzfFPn/rn-image-picker-lib-temp-f25e502f-f697-4457-bb0f-d47e2b433ed1.jpg"
+    alt="ENZO">
+  </div>
+  <h2>ENZO</h2>
+</div>
+
+<div class="member">
+  <div class="avatar">
+    <img src="assets/wizex.jpg" alt="WIZEX">
+  </div>
+  <h2>WIZEX</h2>
+</div>
+
+</section>
+</main>
+
+<footer>
+© <span id="year"></span> HIGHAPOS | FREE FIRE COMMUNITY
+</footer>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <button class="close" onclick="hide()">×</button>
+    <h2 id="popupTitle"></h2>
+    <p id="popupText"></p>
+  </div>
+</div>
+
+<script>
+
+/* PARTICLES */
+
+for(let i=0;i<25;i++){
+  let star=document.createElement("span");
+  star.innerHTML="✦";
+  star.style.position="fixed";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.color="#ffe6a0";
+  star.style.pointerEvents="none";
+  star.style.zIndex="0";
+  star.style.fontSize=(10+Math.random()*15)+"px";
+  star.style.textShadow="0 0 12px gold";
+  star.style.animation=`fall ${8+Math.random()*12}s linear infinite`;
+  document.body.appendChild(star);
+}
+
+const style=document.createElement("style");
+style.textContent=`
+@keyframes fall {
+  0% { transform:translateY(-10vh);opacity:0; }
+  15% { opacity:.8; }
+  100% { transform:translateY(110vh) rotate(300deg);opacity:0; }
+}`;
+document.head.appendChild(style);
+
+/* POPUP CONTENT */
+
+const content={
+en:{
+buy:["JOIN HIGHAPOS","Join our Discord server using the button on this page."],
+faq:["FAQ","Join our Discord server and check the community channels for updates."],
+rules:["SERVER RULES","Respect everyone. No spam, harassment, scams or disruptive behavior."],
+admin:["ADMINISTRATION","Contact the moderation team through our official Discord server."],
+owner:["OWNER","Find the server owner through our official Discord server."]
+},
+ar:{
+buy:["انضم إلى HIGHAPOS","استعمل الزر للدخول إلى سيرفر ديسكورد."],
+faq:["الأسئلة الشائعة","ادخل إلى السيرفر وتفقّد القنوات لمعرفة آخر الأخبار."],
+rules:["قوانين السيرفر","احترم الجميع. يُمنع السبام والإزعاج والاحتيال."],
+admin:["الإدارة","تواصل مع فريق الإدارة عبر سيرفر ديسكورد الرسمي."],
+owner:["المالك","تجد معلومات المالك عبر سيرفر ديسكورد الرسمي."]
+}
+};
+
+let language="en";
+
+function show(key){
+  document.getElementById("popupTitle").textContent=
+    content[language][key][0];
+  document.getElementById("popupText").textContent=
+    content[language][key][1];
+  document.getElementById("popup").classList.add("show");
+}
+
+function hide(){
+  document.getElementById("popup").classList.remove("show");
+}
+
+/* LANGUAGE */
+
+function changeLanguage(){
+
+  language=language==="en"?"ar":"en";
+
+  document.documentElement.lang=language;
+  document.documentElement.dir=language==="ar"?"rtl":"ltr";
+
+  document.getElementById("heading").textContent=
+    language==="en"?"THE BEST SERVER DISCORD":"أفضل سيرفر ديسكورد";
+
+  document.getElementById("description").textContent=
+    language==="en"
+    ?"HIGHAPOS — The best Discord community for Free Fire."
+    :"HIGHAPOS — أفضل مجتمع ديسكورد للعبة فري فاير.";
+
+  document.getElementById("joinText").textContent=
+    language==="en"?"JOIN THE SERVER":"انضم إلى السيرفر";
+
+  document.getElementById("lang").textContent=
+    language==="en"?"LANGUAGE":"اللغة";
+}
+
+/* CLOSE POPUP */
+
+document.getElementById("popup").addEventListener("click",function(e){
+  if(e.target===this) hide();
+});
+
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape") hide();
+});
+
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+
+</script>
+</body>
+</html>
