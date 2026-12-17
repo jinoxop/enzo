@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10152b">
+<title>ENZO COMMUNITY | Free Fire</title>
+<style>
+:root{--bg:#090d1d;--panel:#141e39;--violet:#9365ff;--cyan:#50e3d2;--gold:#ffd27a;--white:#f8f8ff;--muted:#bac5df}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden;color:var(--white);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 12% 10%,#9365ff30,transparent 36%),radial-gradient(ellipse at 88% 38%,#50e3d222,transparent 35%),linear-gradient(145deg,#080b18,#111a32 55%,#080d1d)}
+a{color:inherit;text-decoration:none}button{font:inherit}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;bottom:-30px;color:var(--cyan);opacity:0;text-shadow:0 0 14px currentColor;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.7}85%{opacity:.4}100%{transform:translate(35px,-115vh) rotate(250deg);opacity:0}}
+.glow{position:fixed;width:340px;height:340px;border-radius:50%;filter:blur(100px);opacity:.16;pointer-events:none;z-index:0;animation:drift 13s ease-in-out infinite alternate}
+.glow.a{background:var(--violet);top:18%;left:-180px}.glow.b{background:var(--cyan);right:-180px;bottom:5%;animation-delay:-6s}
+@keyframes drift{to{transform:translate(55px,35px) scale(1.2)}}
+.container{width:min(1100px,92%);margin:auto;position:relative;z-index:1}
+header{position:sticky;top:0;z-index:5;padding:14px 0;background:#080c1bd9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:19px;font-weight:1000;letter-spacing:1px;direction:ltr}.brand span{color:var(--cyan)}
+.navlinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.navlinks a,.navlinks button{color:var(--muted);background:transparent;border:1px solid transparent;border-radius:30px;padding:9px 13px;cursor:pointer;font-weight:800;transition:.25s}
+.navlinks a:hover,.navlinks button:hover{color:white;border-color:#50e3d266;background:#50e3d018}
+.navlinks .nav-join{background:linear-gradient(110deg,var(--violet),#6043d7);color:white;padding:10px 17px;box-shadow:0 7px 24px #7555ee44}
+.hero{text-align:center;padding:78px 0 55px}.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border:1px solid #50e3d066;border-radius:30px;color:var(--cyan);background:#50e3d010;font-size:13px;font-weight:900;direction:ltr}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{margin:23px 0 13px;font-size:clamp(38px,7vw,76px);line-height:1.12;font-weight:1000;letter-spacing:-2px}
+.gradient-text{background:linear-gradient(100deg,#fff 10%,var(--cyan) 48%,#c5a5ff 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{max-width:700px;margin:auto;color:var(--muted);font-size:clamp(16px,2.4vw,20px);line-height:1.9}
+.hero-art{width:min(520px,90%);height:260px;object-fit:contain;margin:25px auto;filter:drop-shadow(0 15px 38px #8b5cf655);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 23px;border-radius:15px;font-weight:1000;transition:.25s;border:1px solid transparent;cursor:pointer}
+.btn:hover{transform:translateY(-4px)}.primary{color:#07111f;background:linear-gradient(110deg,var(--cyan),#b4fff1);box-shadow:0 10px 30px #43e0d044}.primary:hover{box-shadow:0 14px 36px #43e0d077}
+.secondary{border-color:#ffffff30;background:#ffffff09;color:white}.secondary:hover{background:#ffffff15}
+.section{padding:60px 0}.section-head{text-align:center;margin-bottom:30px}.kicker{color:var(--cyan);font-size:12px;font-weight:1000;letter-spacing:2px;direction:ltr}
+.section h2{font-size:clamp(27px,4vw,42px);margin:10px 0}.section-head p{color:var(--muted);line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature,.member,.info-card{background:linear-gradient(145deg,#ffffff0d,#ffffff04);border:1px solid #ffffff18;border-radius:22px;box-shadow:0 15px 40px #0002}
+.feature{padding:25px;transition:.3s}.feature:hover,.member:hover{transform:translateY(-7px);border-color:#50e3d077;box-shadow:0 20px 45px #0004}
+.feature-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;color:var(--cyan);background:#50e3d018;font-size:23px;margin-bottom:17px}
+.feature h3{font-size:19px;margin-bottom:9px}.feature p{color:var(--muted);line-height:1.8;font-size:14px}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,260px));justify-content:center;gap:22px}
+.member{padding:18px;text-align:center;transition:.3s}.avatar{width:100%;aspect-ratio:1;overflow:hidden;border-radius:17px;padding:5px;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--gold))}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:13px;display:block;background:#0d1730}
+.member h3{margin-top:16px;font-size:22px;letter-spacing:2px;direction:ltr}.member small{display:block;color:var(--muted);margin-top:6px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info-card{padding:25px}.info-card h3{color:var(--gold);font-size:20px;margin-bottom:10px}.info-card p{color:var(--muted);line-height:1.9}
+.cta{margin:25px 0 70px;padding:38px 20px;text-align:center;border-radius:28px;border:1px solid #9365ff66;background:radial-gradient(ellipse at top,#9365ff33,transparent 65%),#ffffff08}
+.cta h2{font-size:clamp(25px,4vw,39px);margin-bottom:12px}.cta p{color:var(--muted);margin-bottom:20px;line-height:1.8}
+footer{border-top:1px solid #ffffff18;padding:24px 0;text-align:center;color:#8795b2;font-size:13px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.nav{flex-direction:column}.navlinks{justify-content:center}.hero{padding-top:50px}.hero-art{height:210px}.features{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}}
+@media(max-width:430px){.team{gap:12px}.member{padding:10px}.member h3{font-size:17px}.navlinks a,.navlinks button{padding:8px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="particles" aria-hidden="true"></div><div class="glow a"></div><div class="glow b"></div>
+<header><div class="container nav">
+<a class="brand" href="#home">ENZO <span>COMMUNITY</span></a>
+<nav class="navlinks" aria-label="التنقل">
+<a href="#home" data-ar="الرئيسية" data-en="HOME">الرئيسية</a>
+<a href="#features" data-ar="المميزات" data-en="FEATURES">المميزات</a>
+<a href="#team" data-ar="الفريق" data-en="TEAM">الفريق</a>
+<a href="#rules" data-ar="القوانين" data-en="RULES">القوانين</a>
+<button id="languageBtn">EN</button>
+<a class="nav-join" href="https://discord.gg/ygbPKkTt" target="_blank" rel="noopener">انضم للسيرفر ↗</a>
+</nav></div></header>
+
+<main id="home" class="container">
+<section class="hero">
+<div class="pill"><i></i> FREE FIRE COMMUNITY</div>
+<h1><span class="gradient-text">ENZO COMMUNITY</span></h1>
+<p class="subtitle" id="heroText">مكانك بين اللاعبين. مجتمع يجمع الحماس، المنافسة، والضحك — انضم إلينا وكن جزءاً من التجربة.</p>
+<img class="hero-art" src="https://i.postimg.cc/FRTFvj6L/4060A45E-8BFC-4FBF-9456-38B484E607DA.png" alt="Enzo Community">
+<div class="actions">
+<a class="btn primary" href="https://discord.gg/ygbPKkTt" target="_blank" rel="noopener">🎮 انضم إلى Discord</a>
+<a class="btn secondary" href="#features">اكتشف المجتمع ↓</a>
+</div></section>
+
+<section class="section reveal" id="features">
+<div class="section-head"><div class="kicker">WHY JOIN US</div><h2>أكثر من مجرد سيرفر</h2><p>مساحة تجمع اللاعبين وتقرّب أفراد المجتمع من بعضهم.</p></div>
+<div class="features">
+<article class="feature"><div class="feature-icon">⚡</div><h3>فعاليات وتحديات</h3><p>شارك في أجواء مليئة بالحماس والتحدي مع أعضاء المجتمع.</p></article>
+<article class="feature"><div class="feature-icon">🤝</div><h3>مجتمع نشيط</h3><p>تعرّف على لاعبين جدد، كوّن فريقك، وشارك لحظات اللعب.</p></article>
+<article class="feature"><div class="feature-icon">🏆</div><h3>روح المنافسة</h3><p>طوّر مستواك واستمتع بالمنافسة واللعب الجماعي.</p></article>
+</div></section>
+
+<section class="section reveal" id="team">
+<div class="section-head"><div class="kicker">THE TEAM</div><h2>تعرف على الفريق</h2><p>الأشخاص وراء أجواء المجتمع.</p></div>
+<div class="team">
+<article class="member"><div class="avatar"><img src="https://i.postimg.cc/tJjydsWT/IMG-0637.jpg" alt="Redex"></div><h3>REDEX</h3><small>Community Team</small></article>
+<article class="member"><div class="avatar"><img src="https://i.postimg.cc/VsqzfFPn/rn-image-picker-lib-temp-f25e502f-f697-4457-bb0f-d47e2b433ed1.jpg" alt="ENZO"></div><h3>ENZO</h3><small>Community Team</small></article>
+</div></section>
+
+<section class="section reveal" id="rules">
+<div class="section-head"><div class="kicker">COMMUNITY GUIDE</div><h2>خلّينا نحافظ على أجواء جميلة</h2><p>قواعد بسيطة لتكون التجربة ممتعة للجميع.</p></div>
+<div class="info-grid">
+<article class="info-card"><h3>احترام متبادل</h3><p>عامل الأعضاء باحترام، وابتعد عن الإساءة أو المضايقة أو التمييز.</p></article>
+<article class="info-card"><h3>محتوى مناسب</h3><p>تجنب السبام والروابط المشبوهة والاحتيال، واتبع تعليمات المشرفين.</p></article>
+</div></section>
+
+<section class="cta reveal"><h2>جاهز تدخل الأجواء؟</h2><p>انضم إلى مجتمعنا على Discord وابدأ رحلتك معنا.</p>
+<a class="btn primary" href="https://discord.gg/ygbPKkTt" target="_blank" rel="noopener">انضم الآن ↗</a></section>
+</main>
+<footer><div class="container">© <span id="year"></span> ENZO COMMUNITY · جميع الحقوق محفوظة</div></footer>
+
+<script>
+const particleBox=document.getElementById("particles");
+for(let i=0;i<26;i++){
+ const p=document.createElement("span");p.className="particle";p.textContent=i%3===0?"✦":"✧";
+ p.style.left=Math.random()*100+"%";p.style.animationDuration=(10+Math.random()*14)+"s";
+ p.style.animationDelay=(-Math.random()*22)+"s";p.style.fontSize=(10+Math.random()*15)+"px";particleBox.appendChild(p);
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}
+}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+const translations={
+ ar:{nav:["الرئيسية","المميزات","الفريق","القوانين"],join:"انضم للسيرفر ↗",
+ hero:"مكانك بين اللاعبين. مجتمع يجمع الحماس، المنافسة، والضحك — انضم إلينا وكن جزءاً من التجربة.",
+ fTitle:"أكثر من مجرد سيرفر",fSub:"مساحة تجمع اللاعبين وتقرّب أفراد المجتمع من بعضهم.",
+ tTitle:"تعرف على الفريق",tSub:"الأشخاص وراء أجواء المجتمع.",
+ rTitle:"خلّينا نحافظ على أجواء جميلة",rSub:"قواعد بسيطة لتكون التجربة ممتعة للجميع.",
+ cTitle:"جاهز تدخل الأجواء؟",cSub:"انضم إلى مجتمعنا على Discord وابدأ رحلتك معنا.",
+ explore:"اكتشف المجتمع ↓",now:"انضم الآن ↗"},
+ en:{nav:["HOME","FEATURES","TEAM","RULES"],join:"JOIN SERVER ↗",
+ hero:"Your place among players. A community built around excitement, competition and fun. Join us and be part of it.",
+ fTitle:"More than just a server",fSub:"A place that brings players together and builds community.",
+ tTitle:"Meet the team",tSub:"The people behind the community.",
+ rTitle:"Keep the community welcoming",rSub:"A few simple rules make the experience better for everyone.",
+ cTitle:"Ready to join the action?",cSub:"Join our Discord community and start your journey with us.",
+ explore:"Explore community ↓",now:"JOIN NOW ↗"}
+};
+let lang="ar";
+document.getElementById("languageBtn").addEventListener("click",()=>{
+ lang=lang==="ar"?"en":"ar";const t=translations[lang];
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll(".navlinks a:not(.nav-join)").forEach((a,i)=>a.textContent=t.nav[i]);
+ document.querySelector(".nav-join").textContent=t.join;
+ document.getElementById("heroText").textContent=t.hero;
+ document.querySelector("#features .section-head h2").textContent=t.fTitle;
+ document.querySelector("#features .section-head p").textContent=t.fSub;
+ document.querySelector("#team .section-head h2").textContent=t.tTitle;
+ document.querySelector("#team .section-head p").textContent=t.tSub;
+ document.querySelector("#rules .section-head h2").textContent=t.rTitle;
+ document.querySelector("#rules .section-head p").textContent=t.rSub;
+ document.querySelector(".cta h2").textContent=t.cTitle;
+ document.querySelector(".cta p").textContent=t.cSub;
+ document.querySelector(".actions .secondary").textContent=t.explore;
+ document.querySelector(".cta .btn").textContent=t.now;
+ document.getElementById("languageBtn").textContent=lang==="ar"?"EN":"عربي";
+});
+</script>
+</body>
+</html>
